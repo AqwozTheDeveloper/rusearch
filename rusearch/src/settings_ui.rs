@@ -8,8 +8,11 @@ use gtk::{
 
 use crate::{apply_css, plugins::PluginManager, settings::Settings, themes::ThemeManager};
 
-pub fn open_settings_window(settings: &Settings) {
+use gtk::ApplicationWindow;
+
+pub fn open_settings_window(settings: &Settings, main_win: &ApplicationWindow) {
     let settings_win = Window::new(WindowType::Toplevel);
+    settings_win.set_transient_for(Some(main_win));
     settings_win.set_title("Rusearch Settings");
     settings_win.set_default_size(700, 550);
     settings_win.set_position(WindowPosition::Center);
@@ -34,7 +37,7 @@ pub fn open_settings_window(settings: &Settings) {
     notebook.append_page(&plugins_section, Some(&plugins_label));
 
     // Themes Tab
-    let themes_section = create_themes_section(settings);
+    let themes_section = create_themes_section(settings, main_win);
     let themes_label = Label::new(Some("🎨 Themes"));
     notebook.append_page(&themes_section, Some(&themes_label));
 
@@ -224,7 +227,7 @@ fn create_plugin_row(plugin: &crate::plugins::PluginManifest, settings: &Setting
     row
 }
 
-fn create_themes_section(settings: &Settings) -> GtkBox {
+fn create_themes_section(settings: &Settings, _main_win: &ApplicationWindow) -> GtkBox {
     let section = GtkBox::new(Orientation::Vertical, 15);
     section.set_margin_top(20);
     section.set_margin_bottom(20);

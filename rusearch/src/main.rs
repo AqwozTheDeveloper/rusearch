@@ -84,8 +84,9 @@ fn main() {
 
         let settings_btn = Button::with_label("⚙️ Settings");
         let settings_clone = settings.clone();
+        let main_win_clone = window.clone();
         settings_btn.connect_clicked(move |_| {
-            open_settings_window(&settings_clone);
+            open_settings_window(&settings_clone, &main_win_clone);
         });
 
         top_bar.pack_end(&settings_btn, false, false, 0);

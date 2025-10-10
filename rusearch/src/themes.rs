@@ -102,6 +102,29 @@ impl ThemeManager {
                 row:selected label {
                     color: white;
                 }
+                notebook {
+                    background-color: transparent;
+                }
+                notebook header {
+                    background-color: transparent;
+                }
+                notebook tab {
+                    background-color: rgba(255, 255, 255, 0.8);
+                    color: #2d3748;
+                    border-radius: 8px 8px 0 0;
+                    padding: 8px 16px;
+                }
+                notebook tab:checked {
+                    background-color: rgba(255, 255, 255, 0.95);
+                }
+                switch {
+                    background-color: #e2e8f0;
+                    border-radius: 12px;
+                }
+                switch slider {
+                    background-color: #667eea;
+                    border-radius: 10px;
+                }
             "#
             .to_string(),
         }
@@ -178,6 +201,29 @@ impl ThemeManager {
                 scrolledwindow {
                     background: transparent;
                     border: none;
+                }
+                notebook {
+                    background-color: transparent;
+                }
+                notebook header {
+                    background-color: transparent;
+                }
+                notebook tab {
+                    background-color: #2d2d44;
+                    color: #e0e0e0;
+                    border-radius: 8px 8px 0 0;
+                    padding: 8px 16px;
+                }
+                notebook tab:checked {
+                    background-color: #353549;
+                }
+                switch {
+                    background-color: #3d3d5c;
+                    border-radius: 12px;
+                }
+                switch slider {
+                    background-color: #5865f2;
+                    border-radius: 10px;
                 }
             "#
             .to_string(),
@@ -257,6 +303,29 @@ impl ThemeManager {
                     background: transparent;
                     border: none;
                 }
+                notebook {
+                    background-color: transparent;
+                }
+                notebook header {
+                    background-color: transparent;
+                }
+                notebook tab {
+                    background-color: #3b4252;
+                    color: #eceff4;
+                    border-radius: 8px 8px 0 0;
+                    padding: 8px 16px;
+                }
+                notebook tab:checked {
+                    background-color: #434c5e;
+                }
+                switch {
+                    background-color: #4c566a;
+                    border-radius: 12px;
+                }
+                switch slider {
+                    background-color: #88c0d0;
+                    border-radius: 10px;
+                }
             "#
             .to_string(),
         }
@@ -335,6 +404,29 @@ impl ThemeManager {
                     background: transparent;
                     border: none;
                 }
+                notebook {
+                    background-color: transparent;
+                }
+                notebook header {
+                    background-color: transparent;
+                }
+                notebook tab {
+                    background-color: #44475a;
+                    color: #f8f8f2;
+                    border-radius: 8px 8px 0 0;
+                    padding: 8px 16px;
+                }
+                notebook tab:checked {
+                    background-color: #4d5066;
+                }
+                switch {
+                    background-color: #6272a4;
+                    border-radius: 12px;
+                }
+                switch slider {
+                    background-color: #bd93f9;
+                    border-radius: 10px;
+                }
             "#
             .to_string(),
         }
@@ -412,6 +504,29 @@ impl ThemeManager {
                 scrolledwindow {
                     background: transparent;
                     border: none;
+                }
+                notebook {
+                    background-color: transparent;
+                }
+                notebook header {
+                    background-color: transparent;
+                }
+                notebook tab {
+                    background-color: #3e3d32;
+                    color: #f8f8f2;
+                    border-radius: 8px 8px 0 0;
+                    padding: 8px 16px;
+                }
+                notebook tab:checked {
+                    background-color: #49483e;
+                }
+                switch {
+                    background-color: #49483e;
+                    border-radius: 12px;
+                }
+                switch slider {
+                    background-color: #a6e22e;
+                    border-radius: 10px;
                 }
             "#
             .to_string(),
