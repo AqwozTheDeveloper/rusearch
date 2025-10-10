@@ -1,3 +1,4 @@
+#![windows_subsystem = "windows"]
 // main.rs
 mod css_manager;
 mod plugins;
@@ -14,7 +15,13 @@ use gtk::{
 };
 use std::fs;
 use std::process::Command;
+use std::thread;
 
+use crossbeam_channel::unbounded;
+use global_hotkey::{
+    hotkey::{Code, HotKey, Modifiers},
+    GlobalHotKeyManager, GlobalHotKeyEvent,
+};
 use css_manager::CssManager;
 use plugins::PluginManager;
 use settings::Settings;
@@ -29,8 +36,28 @@ struct AppInfo {
 
 fn main() {
     let app = Application::new(Some("com.rusearch.main"), Default::default());
+    let (s, r) = unbounded();
 
-    app.connect_activate(|app| {
+    // Spawn a thread to listen for hotkeys
+    thread::spawn(move || {
+        let manager = GlobalHotKeyManager::new().unwrap();
+        let mut modifiers = Modifiers::empty();
+        modifiers.insert(Modifiers::META);
+
+        let hotkey = HotKey::new(Some(modifiers), Code::Enter);
+        manager.register(hotkey).unwrap();
+
+        let receiver = GlobalHotKeyEvent::receiver();
+        loop {
+            if let Ok(event) = receiver.try_recv() {
+                if event.id == hotkey.id() {
+                    s.send(true).unwrap();
+                }
+            }
+        }
+    });
+
+    app.connect_activate(move |app| {
         // Load settings
         let settings = Settings::load();
         let plugin_manager = PluginManager::new(&settings.plugins_dir);
@@ -47,9 +74,31 @@ fn main() {
         // Close on Escape key
         window.connect_key_press_event(|win, event| {
             if event.keyval() == gdk::keys::constants::Escape {
-                win.close();
+                win.hide();
             }
             Propagation::Proceed
+        });
+
+        // Hide window on close request
+        window.connect_delete_event(|win, _| {
+            win.hide();
+            Propagation::Stop
+        });
+
+        // Listen for hotkey events
+        let window_clone = window.clone();
+        let r_clone = r.clone();
+        glib::source::idle_add_local(move || {
+            if let Ok(should_toggle) = r_clone.try_recv() {
+                if should_toggle {
+                    if window_clone.is_visible() {
+                        window_clone.hide();
+                    } else {
+                        window_clone.show_all();
+                    }
+                }
+            }
+            glib::ControlFlow::Continue
         });
 
         // Apply CSS
