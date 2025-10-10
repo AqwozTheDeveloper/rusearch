@@ -6,11 +6,15 @@ use gtk::{
     ScrolledWindow, Switch, Window, WindowPosition, WindowType,
 };
 
-use crate::{apply_css, plugins::PluginManager, settings::Settings, themes::ThemeManager};
+use crate::{css_manager::CssManager, plugins::PluginManager, settings::Settings, themes::ThemeManager};
 
 use gtk::ApplicationWindow;
 
-pub fn open_settings_window(settings: &Settings, main_win: &ApplicationWindow) {
+pub fn open_settings_window(
+    settings: &Settings,
+    main_win: &ApplicationWindow,
+    css_manager: &CssManager,
+) {
     let settings_win = Window::new(WindowType::Toplevel);
     settings_win.set_transient_for(Some(main_win));
     settings_win.set_title("Rusearch Settings");
@@ -37,7 +41,7 @@ pub fn open_settings_window(settings: &Settings, main_win: &ApplicationWindow) {
     notebook.append_page(&plugins_section, Some(&plugins_label));
 
     // Themes Tab
-    let themes_section = create_themes_section(settings, main_win);
+    let themes_section = create_themes_section(settings, main_win, css_manager);
     let themes_label = Label::new(Some("🎨 Themes"));
     notebook.append_page(&themes_section, Some(&themes_label));
 
@@ -227,7 +231,11 @@ fn create_plugin_row(plugin: &crate::plugins::PluginManifest, settings: &Setting
     row
 }
 
-fn create_themes_section(settings: &Settings, _main_win: &ApplicationWindow) -> GtkBox {
+fn create_themes_section(
+    settings: &Settings,
+    _main_win: &ApplicationWindow,
+    css_manager: &CssManager,
+) -> GtkBox {
     let section = GtkBox::new(Orientation::Vertical, 15);
     section.set_margin_top(20);
     section.set_margin_bottom(20);
@@ -264,6 +272,7 @@ fn create_themes_section(settings: &Settings, _main_win: &ApplicationWindow) -> 
 
     let settings_clone = settings.clone();
     let theme_manager_clone = theme_manager.clone();
+    let css_manager_clone = css_manager.clone();
     theme_combo.connect_changed(move |combo| {
         if let Some(theme_id) = combo.active_id() {
             let mut s = settings_clone.clone();
@@ -271,7 +280,7 @@ fn create_themes_section(settings: &Settings, _main_win: &ApplicationWindow) -> 
             s.save();
 
             if let Some(theme) = theme_manager_clone.get_theme(&theme_id) {
-                apply_css(&theme.css);
+                css_manager_clone.load_css(&theme.css);
                 println!("[INFO] Theme changed to: {}", theme_id);
             }
         }

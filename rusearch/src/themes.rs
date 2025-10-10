@@ -624,7 +624,6 @@ impl ThemeManager {
         self.themes.clone()
     }
 
-    #[allow(dead_code)]
     pub fn get_theme(&self, id: &str) -> Option<Theme> {
         self.themes.iter().find(|t| t.id == id).cloned()
     }

@@ -1,4 +1,5 @@
 // main.rs
+mod css_manager;
 mod plugins;
 mod settings;
 mod settings_ui;
@@ -8,38 +9,22 @@ use gdk;
 use glib::Propagation;
 use gtk::prelude::*;
 use gtk::{
-    Align, Application, ApplicationWindow, Box as GtkBox, Button, CssProvider, Entry, Label,
-    ListBox, Orientation, STYLE_PROVIDER_PRIORITY_APPLICATION, ScrolledWindow, WindowPosition,
+    Align, Application, ApplicationWindow, Box as GtkBox, Button, Entry, Label,
+    ListBox, Orientation, ScrolledWindow, WindowPosition,
 };
 use std::fs;
 use std::process::Command;
 
+use css_manager::CssManager;
 use plugins::PluginManager;
 use settings::Settings;
 use settings_ui::open_settings_window;
 use themes::ThemeManager;
 
-pub fn apply_css(css: &str) {
-    let provider = CssProvider::new();
-    provider
-        .load_from_data(css.as_bytes())
-        .expect("Failed to load CSS");
-
-    if let Some(screen) = gdk::Screen::default() {
-        gtk::StyleContext::add_provider_for_screen(
-            &screen,
-            &provider,
-            STYLE_PROVIDER_PRIORITY_APPLICATION,
-        );
-    }
-}
-
 #[derive(Clone, Debug)]
 struct AppInfo {
     name: String,
     path: String,
-    #[allow(dead_code)]
-    icon: Option<String>,
 }
 
 fn main() {
@@ -68,7 +53,12 @@ fn main() {
         });
 
         // Apply CSS
-        apply_theme(&settings);
+        let css_manager = CssManager::new();
+        let themes_dir = settings.get_themes_dir();
+        let theme_manager = ThemeManager::new(&themes_dir);
+        if let Some(theme) = theme_manager.get_theme(&settings.theme) {
+            css_manager.load_css(&theme.css);
+        }
 
         // Main vertical box
         let vbox = GtkBox::new(Orientation::Vertical, 10);
@@ -86,8 +76,9 @@ fn main() {
         settings_btn.set_widget_name("settings-btn");
         let settings_clone = settings.clone();
         let main_win_clone = window.clone();
+        let css_manager_clone = css_manager.clone();
         settings_btn.connect_clicked(move |_| {
-            open_settings_window(&settings_clone, &main_win_clone);
+            open_settings_window(&settings_clone, &main_win_clone, &css_manager_clone);
         });
 
         top_bar.pack_end(&settings_btn, false, false, 0);
@@ -268,17 +259,6 @@ fn main() {
     app.run();
 }
 
-fn apply_theme(settings: &Settings) {
-    let themes_dir = settings.get_themes_dir();
-    let theme_manager = ThemeManager::new(&themes_dir);
-
-    if let Some(theme) = theme_manager.get_theme(&settings.theme) {
-        println!("[INFO] Applying theme: {}", theme.name);
-        apply_css(&theme.css);
-    } else {
-        println!("[WARNING] Theme not found: {}", &settings.theme);
-    }
-}
 
 fn get_installed_apps() -> Vec<AppInfo> {
     let mut apps = Vec::new();
@@ -296,7 +276,6 @@ fn get_installed_apps() -> Vec<AppInfo> {
                         apps.push(AppInfo {
                             name,
                             path: path.to_string_lossy().to_string(),
-                            icon: None,
                         });
                     }
                 }
@@ -320,7 +299,6 @@ fn get_installed_apps() -> Vec<AppInfo> {
                                 apps.push(AppInfo {
                                     name,
                                     path: path.to_string_lossy().to_string(),
-                                    icon: None,
                                 });
                             }
                         }
@@ -340,7 +318,6 @@ fn get_installed_apps() -> Vec<AppInfo> {
                     apps.push(AppInfo {
                         name,
                         path: path.to_string_lossy().to_string(),
-                        icon: None,
                     });
                 }
             }
