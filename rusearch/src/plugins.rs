@@ -185,7 +185,7 @@ impl PluginManager {
         let download_url = format!("https://github.com/{}/archive/refs/heads/main.zip", repo);
         let plugin_name = repo.split('/').last().unwrap_or("plugin");
         let download_path = self.plugins_dir.join(format!("{}.zip", plugin_name));
-        let extract_path = self.plugins_dir.join(plugin_name);
+        let _extract_path = self.plugins_dir.join(plugin_name);
 
         println!("[INFO] Downloading from: {}", download_url);
 

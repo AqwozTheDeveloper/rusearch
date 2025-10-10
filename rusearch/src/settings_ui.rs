@@ -3,12 +3,10 @@ use glib::Propagation;
 use gtk::prelude::*;
 use gtk::{
     Align, Box as GtkBox, Button, ComboBoxText, Entry, Label, ListBox, Notebook, Orientation,
-    ScrolledWindow, Separator, Switch, Window, WindowPosition, WindowType,
+    ScrolledWindow, Switch, Window, WindowPosition, WindowType,
 };
 
-use crate::plugins::PluginManager;
-use crate::settings::Settings;
-use crate::themes::ThemeManager;
+use crate::{apply_css, plugins::PluginManager, settings::Settings, themes::ThemeManager};
 
 pub fn open_settings_window(settings: &Settings) {
     let settings_win = Window::new(WindowType::Toplevel);
@@ -262,12 +260,17 @@ fn create_themes_section(settings: &Settings) -> GtkBox {
     theme_combo.set_active_id(Some(&settings.theme));
 
     let settings_clone = settings.clone();
+    let theme_manager_clone = theme_manager.clone();
     theme_combo.connect_changed(move |combo| {
         if let Some(theme_id) = combo.active_id() {
             let mut s = settings_clone.clone();
             s.set_theme(&theme_id);
             s.save();
-            println!("[INFO] Theme changed to: {}", theme_id);
+
+            if let Some(theme) = theme_manager_clone.get_theme(&theme_id) {
+                apply_css(&theme.css);
+                println!("[INFO] Theme changed to: {}", theme_id);
+            }
         }
     });
 

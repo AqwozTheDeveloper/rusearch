@@ -75,8 +75,12 @@ impl Settings {
         );
     }
 
+    #[allow(dead_code)]
     pub fn is_plugin_enabled(&self, plugin_id: &str) -> bool {
-        self.enabled_plugins.get(plugin_id).copied().unwrap_or(true)
+        self.enabled_plugins
+            .get(plugin_id)
+            .copied()
+            .unwrap_or(false)
     }
 
     pub fn set_theme(&mut self, theme_id: &str) {

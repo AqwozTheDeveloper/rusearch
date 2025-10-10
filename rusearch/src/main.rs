@@ -17,11 +17,28 @@ use std::process::Command;
 use plugins::PluginManager;
 use settings::Settings;
 use settings_ui::open_settings_window;
+use themes::ThemeManager;
+
+pub fn apply_css(css: &str) {
+    let provider = CssProvider::new();
+    provider
+        .load_from_data(css.as_bytes())
+        .expect("Failed to load CSS");
+
+    if let Some(screen) = gdk::Screen::default() {
+        gtk::StyleContext::add_provider_for_screen(
+            &screen,
+            &provider,
+            STYLE_PROVIDER_PRIORITY_APPLICATION,
+        );
+    }
+}
 
 #[derive(Clone, Debug)]
 struct AppInfo {
     name: String,
     path: String,
+    #[allow(dead_code)]
     icon: Option<String>,
 }
 
@@ -51,7 +68,7 @@ fn main() {
         });
 
         // Apply CSS
-        apply_theme(&window);
+        apply_theme(&settings);
 
         // Main vertical box
         let vbox = GtkBox::new(Orientation::Vertical, 10);
@@ -249,76 +266,15 @@ fn main() {
     app.run();
 }
 
-fn apply_theme(_window: &ApplicationWindow) {
-    let provider = CssProvider::new();
-    provider
-        .load_from_data(
-            b"
-            window {
-                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-                border-radius: 20px;
-            }
-            box {
-                background-color: rgba(255, 255, 255, 0.95);
-                border-radius: 15px;
-                padding: 8px;
-            }
-            entry {
-                color: #2d3748;
-                background: linear-gradient(to bottom, #ffffff, #f7fafc);
-                border: 2px solid #e2e8f0;
-                border-radius: 12px;
-                padding: 14px 18px;
-                font-size: 18px;
-                font-weight: 500;
-                min-height: 50px;
-            }
-            entry:focus {
-                border: 2px solid #667eea;
-                background: #ffffff;
-            }
-            button {
-                background: #667eea;
-                color: white;
-                border: none;
-                border-radius: 8px;
-                padding: 8px 16px;
-                font-weight: 500;
-            }
-            button:hover {
-                background: #764ba2;
-            }
-            list {
-                background: transparent;
-                border: none;
-            }
-            row {
-                background: #ffffff;
-                border-radius: 8px;
-                padding: 12px;
-                margin: 4px 8px;
-                border: 1px solid #e2e8f0;
-            }
-            row:hover {
-                background: #f7fafc;
-                border: 1px solid #667eea;
-            }
-            row:selected {
-                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            }
-            row:selected label {
-                color: white;
-            }
-        ",
-        )
-        .expect("Failed to load CSS");
+fn apply_theme(settings: &Settings) {
+    let themes_dir = settings.get_themes_dir();
+    let theme_manager = ThemeManager::new(&themes_dir);
 
-    if let Some(screen) = gdk::Screen::default() {
-        gtk::StyleContext::add_provider_for_screen(
-            &screen,
-            &provider,
-            STYLE_PROVIDER_PRIORITY_APPLICATION,
-        );
+    if let Some(theme) = theme_manager.get_theme(&settings.theme) {
+        println!("[INFO] Applying theme: {}", theme.name);
+        apply_css(&theme.css);
+    } else {
+        println!("[WARNING] Theme not found: {}", &settings.theme);
     }
 }
 
@@ -348,13 +304,9 @@ fn get_installed_apps() -> Vec<AppInfo> {
 
     #[cfg(target_os = "linux")]
     {
-        let paths = vec![
-            "/usr/share/applications",
-            &format!(
-                "{}/.local/share/applications",
-                std::env::var("HOME").unwrap_or_default()
-            ),
-        ];
+        let home_dir = std::env::var("HOME").unwrap_or_default();
+        let local_apps_path = format!("{}/.local/share/applications", home_dir);
+        let paths = vec!["/usr/share/applications", &local_apps_path];
 
         for base_path in paths {
             if let Ok(entries) = fs::read_dir(base_path) {
