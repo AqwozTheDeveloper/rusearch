@@ -82,7 +82,8 @@ fn main() {
         // Top bar with settings button
         let top_bar = GtkBox::new(Orientation::Horizontal, 5);
 
-        let settings_btn = Button::with_label("⚙️ Settings");
+        let settings_btn = Button::with_label("⚙️");
+        settings_btn.set_widget_name("settings-btn");
         let settings_clone = settings.clone();
         let main_win_clone = window.clone();
         settings_btn.connect_clicked(move |_| {

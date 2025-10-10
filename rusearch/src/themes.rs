@@ -125,6 +125,17 @@ impl ThemeManager {
                     background-color: #667eea;
                     border-radius: 10px;
                 }
+                #settings-btn {
+                    background: transparent;
+                    border: none;
+                }
+                combobox#entry {
+                    border-radius: 12px;
+                    padding: 14px 18px;
+                    font-size: 18px;
+                    font-weight: 500;
+                    min-height: 50px;
+                }
             "#
             .to_string(),
         }
@@ -224,6 +235,20 @@ impl ThemeManager {
                 switch slider {
                     background-color: #5865f2;
                     border-radius: 10px;
+                }
+                #settings-btn {
+                    background: transparent;
+                    border: none;
+                }
+                combobox#entry {
+                    color: #e0e0e0;
+                    background: #2d2d44;
+                    border: 2px solid #3d3d5c;
+                    border-radius: 12px;
+                    padding: 14px 18px;
+                    font-size: 18px;
+                    font-weight: 500;
+                    min-height: 50px;
                 }
             "#
             .to_string(),
@@ -326,6 +351,20 @@ impl ThemeManager {
                     background-color: #88c0d0;
                     border-radius: 10px;
                 }
+                #settings-btn {
+                    background: transparent;
+                    border: none;
+                }
+                combobox#entry {
+                    color: #eceff4;
+                    background: #3b4252;
+                    border: 2px solid #4c566a;
+                    border-radius: 12px;
+                    padding: 14px 18px;
+                    font-size: 18px;
+                    font-weight: 500;
+                    min-height: 50px;
+                }
             "#
             .to_string(),
         }
@@ -427,6 +466,20 @@ impl ThemeManager {
                     background-color: #bd93f9;
                     border-radius: 10px;
                 }
+                #settings-btn {
+                    background: transparent;
+                    border: none;
+                }
+                combobox#entry {
+                    color: #f8f8f2;
+                    background: #44475a;
+                    border: 2px solid #6272a4;
+                    border-radius: 12px;
+                    padding: 14px 18px;
+                    font-size: 18px;
+                    font-weight: 500;
+                    min-height: 50px;
+                }
             "#
             .to_string(),
         }
@@ -527,6 +580,20 @@ impl ThemeManager {
                 switch slider {
                     background-color: #a6e22e;
                     border-radius: 10px;
+                }
+                #settings-btn {
+                    background: transparent;
+                    border: none;
+                }
+                combobox#entry {
+                    color: #f8f8f2;
+                    background: #3e3d32;
+                    border: 2px solid #49483e;
+                    border-radius: 12px;
+                    padding: 14px 18px;
+                    font-size: 18px;
+                    font-weight: 500;
+                    min-height: 50px;
                 }
             "#
             .to_string(),
