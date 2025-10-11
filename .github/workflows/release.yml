@@ -19,22 +19,22 @@ jobs:
           components: rustfmt, clippy
 
       - name: Build Release
-        run: cd rusearch && cargo build --release
+        run: cargo build --release
 
       - name: Create Portable Package
-        run: cd rusearch && powershell -ExecutionPolicy Bypass -File create_portable.ps1
+        run: powershell -ExecutionPolicy Bypass -File create_portable.ps1
 
       - name: Upload Portable Package
         uses: actions/upload-artifact@v3
         with:
           name: rusearch-portable
-          path: rusearch/rusearch-portable-v*.zip
+          path: rusearch-portable-v*.zip
 
       - name: Create Release
         uses: softprops/action-gh-release@v1
         with:
           files: |
-            rusearch/rusearch-portable-v*.zip
+            rusearch-portable-v*.zip
         body: |
           # Rusearch ${{ github.ref_name }} 🚀
 
