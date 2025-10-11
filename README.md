@@ -1,110 +1,128 @@
-# IF SEARCHING IN GOOGLE OR OPENING A APP DOESN'T WORK JUST RESTARD THE RUSEARCH! SINCE ITS IN BETA VERSION THERE MAY BE SOME BUGS!
+# 🚀 Rusearch  
+**Fast and lightweight application launcher for Windows, built with Rust and GTK**  
+**Rust ve GTK ile oluşturulmuş, Windows için hızlı ve hafif bir uygulama başlatıcısı**
 
-# 🚀 Rusearch
+---
 
-**Fast and lightweight application launcher for Windows, built with Rust and GTK**
+> ⚠️ **If searching in Google or opening an app doesn't work, just restart Rusearch!**  
+> Since it's in beta, there may be some bugs.  
+>  
+> ⚠️ **Eğer Google’da arama veya uygulama açma çalışmıyorsa, Rusearch’i yeniden başlat!**  
+> Beta sürümde olduğundan bazı hatalar olabilir.
 
-Rusearch is a powerful, keyboard-driven application launcher that helps you find and launch applications instantly. Similar to Spotlight (macOS) or Albert (Linux), but built specifically for Windows with native performance.
+---
 
 ![Rust](https://img.shields.io/badge/Rust-1.70+-orange?style=for-the-badge&logo=rust)
 ![GTK](https://img.shields.io/badge/GTK-4.0-green?style=for-the-badge&logo=gtk)
 ![Windows](https://img.shields.io/badge/Windows-10%2B-blue?style=for-the-badge&logo=windows)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
-## ✨ Features
+---
 
-- ⚡ **Lightning Fast**: Written in Rust for maximum performance
-- 🔍 **Fuzzy Search**: Find apps quickly with intelligent substring matching
-- 🌐 **Web Search**: Search the web directly if no apps match
-- 🎨 **Customizable Themes**: Personalize the look and feel with CSS themes
-- 🔌 **Plugin System**: Extend functionality with custom plugins
-- 🔄 **Plugin Refresh**: Reload plugins without restarting the application
-- ⌨️ **Global Hotkeys**: Access from anywhere with customizable keyboard shortcuts
-- 💾 **Auto-caching**: Smart app detection with automatic refresh
-- 🎯 **Minimal UI**: Clean, distraction-free interface
-- 🚀 **Portable**: No installation required
-- 🏠 **Windows Installer**: One-click installation
+## ✨ Features  
+## ✨ Özellikler
 
-## 📦 Download
+- ⚡ **Lightning Fast** – Written in Rust for maximum performance  
+- ⚡ **Yıldırım Hızında** – Maksimum performans için Rust ile yazıldı  
+- 🔍 **Fuzzy Search** – Find apps quickly with intelligent substring matching  
+- 🔍 **Akıllı Arama** – Uygulamaları akıllı eşleştirme ile hızlıca bul  
+- 🌐 **Web Search** – Search Google directly if no app matches  
+- 🌐 **Web Arama** – Eşleşen uygulama yoksa doğrudan Google’da ara  
+- 🎨 **Customizable Themes** – Personalize with CSS themes  
+- 🎨 **Tema Desteği** – CSS temalarıyla görünümü özelleştir  
+- 🔌 **Plugin System** – Extend functionality easily  
+- 🔌 **Eklenti Sistemi** – Kolayca yeni özellikler ekle  
+- ⌨️ **Global Hotkeys** – Open anywhere  
+- ⌨️ **Küresel Kısayollar** – Her yerden açılabilir  
 
-### 🎯 Portable Version (Recommended)
+---
 
-- **No installation required!**
-- Extract zip and run `rusearch.exe`
-- All plugins and themes included
+## 📦 Download  
+## 📦 İndir
+
+### 🎯 Portable Version (Recommended)  
+### 🎯 Taşınabilir Sürüm (Önerilen)
+
+- No installation required  
+- Kurulum gerektirmez  
+- Extract zip and run `rusearch.exe`  
+- Zip’i çıkar ve `rusearch.exe` dosyasını çalıştır  
 
 [![Download Portable](https://img.shields.io/badge/Download-Portable-green?style=for-the-badge)](https://github.com/AqwozTheDeveloper/rusearch/releases)
 
-### 🏠 Windows Installer
+---
 
-- One-click installation
-- Start Menu shortcuts
-- Desktop shortcut
-- Automatic uninstaller
+### 🏠 Windows Installer  
+### 🏠 Windows Kurulum Sürümü
+
+- One-click installation  
+- Tek tıkla kurulum  
+- Start Menu + Desktop shortcut  
+- Başlat menüsü ve masaüstü kısayolu  
 
 [![Download Installer](https://img.shields.io/badge/Download-Installer-blue?style=for-the-badge)](https://github.com/AqwozTheDeveloper/rusearch/releases)
 
-## 🚀 Quick Start
+---
 
-### Prerequisites
+## 🚀 Quick Start  
+## 🚀 Hızlı Başlangıç
 
-- Windows 10/11
-- GTK3 Runtime (automatically included in release builds)
+### Prerequisites  
+### Gereksinimler
 
-### Installation
+- Windows 10/11  
+- GTK3 Runtime (included)  
 
-1. Download the latest release from [Releases](https://github.com/AqwozTheDeveloper/rusearch/releases)
-2. Extract `rusearch.exe` to your preferred location
-3. Run `rusearch.exe` (Administrator rights required for global hotkeys)
+### Installation  
+### Kurulum
 
-### Usage
+1. Download latest release from [Releases](https://github.com/AqwozTheDeveloper/rusearch/releases)  
+2. Extract and run `rusearch.exe`  
+3. Administrator rights required for hotkeys  
+   
+1. [Releases](https://github.com/AqwozTheDeveloper/rusearch/releases) sayfasından son sürümü indir  
+2. Dosyayı çıkar ve `rusearch.exe` dosyasını çalıştır  
+3. Kısayollar için yönetici izni gerekebilir  
 
-1. **Launch**: Press one of these hotkey combinations:
-   - `Ctrl + Alt + K` (default)
-   - `Alt + Space`
-   - `Alt + Q`
-   - `Ctrl + Shift + P`
-2. **Search**: Type to find applications
-3. **Navigate**: Use arrow keys to select
-4. **Execute**: Press Enter to launch
-5. **Close**: Press Escape or click outside
+---
 
-## ⌨️ Hotkeys
+## ⌨️ Hotkeys  
+## ⌨️ Kısayollar
 
-| Hotkey         | Description            |
-| -------------- | ---------------------- |
-| `Alt+Space`    | Open/close main window |
-| `Ctrl+Alt+K`   | Open/close main window |
-| `Alt+Q`        | Open/close main window |
-| `Ctrl+Shift+P` | Open/close main window |
-| `ESC`          | Close window           |
-| `Enter`        | Execute selected item  |
+| Hotkey         | Description            | Açıklama               |
+| -------------- | ---------------------- | ---------------------- |
+| `Alt+Space`    | Open/close window      | Pencereyi aç/kapat     |
+| `Ctrl+Alt+K`   | Open/close window      | Pencereyi aç/kapat     |
+| `Alt+Q`        | Open/close window      | Pencereyi aç/kapat     |
+| `ESC`          | Close window           | Pencereyi kapat        |
+| `Enter`        | Launch selected app    | Seçili uygulamayı aç   |
 
-## 🔌 Pluginler
+---
 
-### 🔢 Calculator
+## 🔌 Plugins  
+## 🔌 Eklentiler
 
-Matematiksel işlemler yapın:
+### 🔢 Calculator  
+Calculate expressions  
+Matematiksel işlemleri yap:
 
 ```
 calc 5+5
-calc 10*2
-calc (5+3)*2
+calc (10*2)
 ```
 
-### 🔍 Web Search
-
-Google'da arama yapın:
+### 🔍 Web Search  
+Search Google easily  
+Google’da arama yap:
 
 ```
-google rust programming
+google rust tutorial
 search how to code
-g python tutorial
 ```
 
-### 🛠️ System Tools
-
-Sistem araçlarına erişim:
+### 🛠️ System Tools  
+System commands  
+Sistem araçları:
 
 ```
 shutdown
@@ -112,266 +130,148 @@ restart
 task manager
 ```
 
-### 📺 YouTube Search
-
-YouTube'da arama yapın:
+### 📺 YouTube Search  
+Search on YouTube  
+YouTube’da arama yap:
 
 ```
 youtube rust tutorial
 yt music playlist
 ```
 
+---
+
+## 🎨 Themes  
 ## 🎨 Temalar
 
+### Built-in Themes  
 ### Yerleşik Temalar
 
-- **🟣 Default (Purple Gradient)** - Varsayılan mor gradyan tema
-- **🌙 Dark Mode** - Koyu tema
-- **🖤 Modern Dark** - Modern koyu tema
-- **🔵 Custom Blue Theme** - Özel mavi tema
-- **🟢 Custom Green Theme** - Özel yeşil tema
+- 🟣 Default (Purple Gradient)  
+- 🌙 Dark Mode  
+- 🖤 Modern Dark  
+- 🔵 Custom Blue  
+- 🟢 Custom Green  
 
+### Theme Switching  
 ### Tema Değiştirme
 
-1. **`Alt+Space`** ile uygulamayı aç
-2. **⚙️ Ayarlar** butonuna tıkla
-3. **🎨 Themes** sekmesine git
-4. **İstediğin temayı seç**
+1. Open app (`Alt+Space`)  
+2. Go to **⚙️ Settings → 🎨 Themes**  
+3. Select your theme  
 
+1. Uygulamayı aç (`Alt+Space`)  
+2. **⚙️ Ayarlar → 🎨 Temalar** sekmesine git  
+3. İstediğin temayı seç  
+
+---
+
+## ⚙️ Settings  
 ## ⚙️ Ayarlar
 
-### Genel Ayarlar
+- 🐛 Debug Terminal — Show console output  
+- 🔔 System Tray Icon — Show in tray  
+- 🚀 Auto Startup — Run on Windows start  
+- 🎯 Hide on Focus Lost — Hide when unfocused  
 
-- **🐛 Debug Terminal** - Console çıktısını göster
-- **🔔 System Tray Icon** - Sistem tepsisi ikonu
-- **🚀 Auto Startup** - Windows başlangıcında çalıştır
-- **🎯 Hide on Focus Lost** - Focus kaybında gizle
+- 🐛 Hata Konsolu — Terminal çıktısını göster  
+- 🔔 Sistem Tepsisi — Tepsi simgesi göster  
+- 🚀 Otomatik Başlat — Windows açılışında başlat  
+- 🎯 Odak Kaybında Gizle — Pencere odak dışına çıkınca gizle  
 
-### Hotkey Ayarları
+---
 
-- **⌨️ Hotkeys** sekmesinden hotkey değiştir
-- **🎯 Start Capture** ile özel hotkey kaydet
-
-### Plugin Yönetimi
-
-- **📦 Plugins** sekmesinden pluginleri aç/kapat
-- **➕ Install** ile GitHub'dan yeni plugin kur
-
-## 🎨 Custom Tema Oluşturma
-
-### 1. Tema JSON Dosyası Oluştur
-
-`my-theme.json` dosyası oluştur:
-
-```json
-{
-  "id": "my-theme",
-  "name": "My Custom Theme",
-  "version": "1.0.0",
-  "author": "Your Name",
-  "css": "window {\n  background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%);\n  border-radius: 20px;\n}\nbox {\n  background-color: rgba(255, 107, 107, 0.95);\n  border-radius: 15px;\n  padding: 8px;\n}\nentry {\n  color: #ffffff;\n  background: #4ecdc4;\n  border: 2px solid #45b7aa;\n  border-radius: 12px;\n  padding: 14px 18px;\n  font-size: 18px;\n  font-weight: 500;\n  min-height: 50px;\n}\nentry:focus {\n  border: 2px solid #7dd3c7;\n  background: #5dd1c3;\n}\nbutton {\n  background: #45b7aa;\n  color: white;\n  border: none;\n  border-radius: 8px;\n  padding: 8px 16px;\n  font-weight: 500;\n}\nbutton:hover {\n  background: #7dd3c7;\n}\nrow {\n  background: #4ecdc4;\n  border-radius: 8px;\n  padding: 12px;\n  margin: 4px 8px;\n  border: 1px solid #45b7aa;\n}\nrow:hover {\n  background: #5dd1c3;\n  border: 1px solid #7dd3c7;\n}\nrow:selected {\n  background: linear-gradient(135deg, #45b7aa 0%, #7dd3c7 100%);\n}\nrow:selected label {\n  color: white;\n}\nlabel {\n  color: #ffffff;\n}"
-}
-```
-
-### 2. CSS Özellikleri
-
-#### Ana Bileşenler:
-
-- **`window`** - Ana pencere arka planı
-- **`box`** - İçerik kutusu
-- **`entry`** - Arama kutusu
-- **`button`** - Butonlar
-- **`row`** - Sonuç satırları
-- **`label`** - Metin etiketleri
-
-#### CSS Örnekleri:
-
-**Gradient Arka Plan:**
-
-```css
-window {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-}
-```
-
-**Koyu Tema:**
-
-```css
-window {
-  background: #1a1a2e;
-}
-box {
-  background-color: rgba(30, 30, 46, 0.95);
-}
-entry {
-  background: #2d2d44;
-  color: #e0e0e0;
-}
-```
-
-**Renkli Tema:**
-
-```css
-window {
-  background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%);
-}
-entry {
-  background: #4ecdc4;
-  border: 2px solid #45b7aa;
-}
-```
-
-### 3. Tema Kurulumu
-
-#### Yöntem 1: Ayarlar Üzerinden
-
-1. **⚙️ Ayarlar** → **🎨 Themes** sekmesi
-2. **⬇️ Download** butonuna tıkla
-3. **JSON dosyasının URL'sini gir**
-4. **Tema otomatik kurulur**
-
-#### Yöntem 2: Manuel Kurulum
-
-1. **JSON dosyasını** `%APPDATA%/rusearch/themes/` klasörüne kopyala
-2. **Uygulamayı yeniden başlat**
-3. **Ayarlardan temayı seç**
-
-### 4. Tema Paylaşımı
-
-#### GitHub'da Paylaş:
-
-1. **Repository oluştur**
-2. **`theme.json` dosyasını yükle**
-3. **Raw URL'yi al**
-4. **Ayarlardan URL ile kur**
-
-#### Örnek Tema Repository:
-
-```
-my-rusearch-themes/
-├── README.md
-├── dark-purple.json
-├── neon-green.json
-└── sunset-orange.json
-```
-
+## 🔧 Developer Setup  
 ## 🔧 Geliştirici Kurulumu
 
+### Requirements  
 ### Gereksinimler
 
-- **Rust** 1.70+
-- **GTK** 4.0+
-- **Windows** 10+
+- Rust 1.70+  
+- GTK 4.0+  
+- Windows 10+  
 
+### Build from Source  
 ### Kaynak Koddan Derleme
 
 ```bash
-# Repository'yi klonla
-git clone https://github.com/your-repo/rusearch.git
+git clone https://github.com/AqwozTheDeveloper/rusearch.git
 cd rusearch
-
-# Bağımlılıkları yükle
 cargo build --release
-
-# Çalıştır
 cargo run --release
 ```
 
-### Build Script
+---
 
-Plugin ve tema dosyaları otomatik olarak `target/release` klasörüne kopyalanır.
-
-### Portable Paket Oluşturma
-
-```bash
-# PowerShell script'ini çalıştır
-powershell -ExecutionPolicy Bypass -File create_portable.ps1
-```
-
-### Windows Installer Oluşturma
-
-```bash
-# NSIS ile installer derle
-"C:\Program Files (x86)\NSIS\makensis.exe" installer.nsi
-```
-
+## 📁 Project Structure  
 ## 📁 Proje Yapısı
 
 ```
 rusearch/
 ├── src/
-│   ├── main.rs              # Ana uygulama
-│   ├── plugins.rs           # Plugin sistemi
-│   ├── themes.rs            # Tema sistemi
-│   ├── settings.rs          # Ayarlar
-│   ├── settings_ui.rs       # Ayarlar UI
-│   ├── css_manager.rs       # CSS yöneticisi
-│   ├── windows_hotkey.rs    # Windows hotkey
-│   ├── plugins/             # Hazır pluginler
+│   ├── main.rs
+│   ├── plugins.rs
+│   ├── themes.rs
+│   ├── settings.rs
+│   ├── plugins/
 │   │   ├── calculator/
 │   │   ├── web-search/
 │   │   ├── system-tools/
 │   │   └── youtube-search/
-│   └── themes/              # Özel temalar
+│   └── themes/
 │       ├── custom-blue.json
 │       └── custom-green.json
-├── build.rs                 # Build script
-├── create_portable.ps1      # Portable paket script'i
-├── installer.nsi            # NSIS installer script'i
-├── LICENSE.txt              # MIT License
-└── README.md                # Bu dosya
+├── build.rs
+├── installer.nsi
+├── LICENSE.txt
+└── README.md
 ```
-
-## 🤝 Katkıda Bulunma
-
-1. **Fork** yap
-2. **Feature branch** oluştur (`git checkout -b feature/amazing-feature`)
-3. **Commit** yap (`git commit -m 'Add amazing feature'`)
-4. **Push** yap (`git push origin feature/amazing-feature`)
-5. **Pull Request** aç
-
-### Plugin Geliştirme
-
-1. **`src/plugins/my-plugin/`** klasörü oluştur
-2. **`manifest.json`** dosyası yaz
-3. **Pull Request** aç
-
-### Tema Geliştirme
-
-1. **Tema JSON dosyası** oluştur
-2. **CSS stilleri** yaz
-3. **Pull Request** aç
-
-## 📝 Changelog
-
-### v1.0.0 (2025-01-11)
-
-- ✨ İlk sürüm
-- 🔍 Uygulama arama
-- 🎨 5 tema
-- 🔌 4 plugin
-- ⌨️ Global hotkey desteği
-- ⚙️ Ayarlar sistemi
-- 📦 Portable versiyon
-- 🏠 Windows installer
-
-## 📄 Lisans
-
-Bu proje MIT lisansı altında lisanslanmıştır. Detaylar için [LICENSE.txt](LICENSE.txt) dosyasına bakın.
-
-## 🙏 Teşekkürler
-
-- **Rust** ekibine harika dil için
-- **GTK** ekibine UI framework için
-- **NSIS** ekibine installer için
-- **Tüm katkıda bulunanlara**
-
-## 📞 İletişim
-
-- **GitHub Issues:** [Sorun bildir](https://github.com/your-repo/rusearch/issues)
-- **GitHub Discussions:** [Tartışma](https://github.com/your-repo/rusearch/discussions)
-- **Email:** your-email@example.com
 
 ---
 
-**⭐ Bu projeyi beğendiysen yıldız ver!**
+## 🤝 Contributing  
+## 🤝 Katkıda Bulunma
+
+1. Fork the repo  
+2. Create a feature branch  
+3. Commit and push  
+4. Open a pull request  
+
+1. Depoyu forklayın  
+2. Yeni bir özellik dalı oluşturun  
+3. Commit atın ve gönderin  
+4. Pull request açın  
+
+---
+
+## 📝 Changelog  
+## 📝 Değişiklik Günlüğü
+
+### v1.0.0 (2025-01-11)
+
+- Initial release  
+- First beta with themes and plugins  
+- İlk sürüm (tema ve eklenti desteğiyle)  
+
+---
+
+## 📄 License  
+## 📄 Lisans
+
+Licensed under the **MIT License**.  
+Bu proje **MIT Lisansı** altındadır.
+
+---
+
+## 🙏 Thanks  
+## 🙏 Teşekkürler
+
+- Rust ekibine — dil için  
+- GTK ekibine — arayüz framework'ü için  
+- NSIS ekibine — installer sistemi için  
+- Ve tüm katkıda bulunanlara ❤️  
+
+---
+
+**⭐ If you like this project, give it a star!**  
+**⭐ Projeyi beğendiysen bir yıldız bırak!**
