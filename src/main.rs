@@ -364,22 +364,16 @@ fn main() {
                     }
                 }
 
-                println!("[DEBUG] Results count: {}", results.len());
                 if results.is_empty() {
                     // Web search
-                    println!(
-                        "[DEBUG] No results found, searching Google for: {}",
-                        search_text
-                    );
                     let search_url = format!(
                         "https://www.google.com/search?q={}",
                         urlencoding::encode(&search_text)
                     );
-                    println!("[DEBUG] Opening URL: {}", search_url);
                     let _ = open_browser(&search_url);
-                    if let Some(win) = window_weak.upgrade() {
+                    if let Some(_win) = window_weak.upgrade() {
                         entry_clear.set_text("");
-                        win.hide();
+                        // Don't hide window for web search - let focus_out_event handle it
                     }
                 } else if index < results.len() {
                     // Execute action
