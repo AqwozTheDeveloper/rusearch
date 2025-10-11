@@ -1,5 +1,7 @@
 # 🚀 Rusearch
 
+# IF SEARCHING IN GOOGLE OR OPENING A APP DOESN'T WORK JUST RESTARD THE RUSEARCH!
+
 **Fast and lightweight application launcher for Windows, built with Rust and GTK**
 
 Rusearch is a powerful, keyboard-driven application launcher that helps you find and launch applications instantly. Similar to Spotlight (macOS) or Albert (Linux), but built specifically for Windows with native performance.
