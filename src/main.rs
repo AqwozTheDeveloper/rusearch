@@ -345,13 +345,13 @@ fn main() {
                     }
                 }
             } else {
-                let mut results: Vec<String> = Vec::new();
+                let mut results: Vec<(String, String)> = Vec::new();
 
                 // Collect app results
                 let search_lower = search_text.to_lowercase();
                 for app in apps_enter.iter() {
                     if app.name.to_lowercase().contains(&search_lower) {
-                        results.push(app.path.clone());
+                        results.push((app.name.clone(), app.path.clone()));
                     }
                 }
 
@@ -359,17 +359,23 @@ fn main() {
                 if let Ok(mut pm) = plugin_manager_enter.try_borrow_mut() {
                     if let Ok(plugin_results) = pm.search(&search_text) {
                         for result in plugin_results {
-                            results.push(result.action);
+                            results.push((result.title, result.action));
                         }
                     }
                 }
 
+                println!("[DEBUG] Results count: {}", results.len());
                 if results.is_empty() {
                     // Web search
+                    println!(
+                        "[DEBUG] No results found, searching Google for: {}",
+                        search_text
+                    );
                     let search_url = format!(
                         "https://www.google.com/search?q={}",
                         urlencoding::encode(&search_text)
                     );
+                    println!("[DEBUG] Opening URL: {}", search_url);
                     let _ = open_browser(&search_url);
                     if let Some(win) = window_weak.upgrade() {
                         entry_clear.set_text("");
@@ -377,7 +383,7 @@ fn main() {
                     }
                 } else if index < results.len() {
                     // Execute action
-                    execute_action(&results[index]);
+                    execute_action(&results[index].1);
                     if let Some(win) = window_weak.upgrade() {
                         entry_clear.set_text("");
                         win.hide();
@@ -661,7 +667,12 @@ fn execute_action(action: &str) {
 fn open_browser(url: &str) -> Result<(), Box<dyn std::error::Error>> {
     #[cfg(target_os = "windows")]
     {
-        Command::new("cmd").args(&["/C", "start", url]).spawn()?;
+        println!("[DEBUG] Attempting to open browser with URL: {}", url);
+        let result = Command::new("cmd").args(&["/C", "start", "", url]).spawn();
+        match result {
+            Ok(_) => println!("[DEBUG] Browser command executed successfully"),
+            Err(e) => println!("[DEBUG] Browser command failed: {}", e),
+        }
     }
 
     #[cfg(target_os = "macos")]

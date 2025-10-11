@@ -81,8 +81,8 @@ Section "install" SecInstall
     ; Create Desktop shortcut
     CreateShortCut "$DESKTOP\${APPNAME}.lnk" "$INSTDIR\rusearch.exe" "" "$INSTDIR\rusearch.exe" 0
     
-    ; Optional: Add to startup (user can enable in settings)
-    ; WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "${APPNAME}" "$INSTDIR\rusearch.exe"
+    ; Add to startup folder (more reliable than registry)
+    CreateShortCut "$SMSTARTUP\${APPNAME}.lnk" "$INSTDIR\rusearch.exe" "" "$INSTDIR\rusearch.exe" 0
     
     ; Set file associations (optional)
     ; WriteRegStr HKCR ".rusearch" "" "${APPNAME}File"
@@ -107,6 +107,9 @@ Section "uninstall" SecUninstall
     
     ; Remove Desktop shortcut
     Delete "$DESKTOP\${APPNAME}.lnk"
+    
+    ; Remove startup shortcut
+    Delete "$SMSTARTUP\${APPNAME}.lnk"
     
     ; Remove registry entries
     DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APPNAME}"
