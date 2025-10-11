@@ -180,14 +180,15 @@ my-plugin/
   "version": "1.0.0",
   "author": "Your Name",
   "description": "Plugin description",
-  "keywords": ["keyword1", "keyword2", "keyword3"],
+  "enabled": true,
+  "triggers": ["keyword1", "keyword2", "keyword3"],
   "actions": [
     {
-      "id": "action1",
-      "name": "Action Name",
-      "description": "Action description",
-      "command": "command-to-execute",
-      "keywords": ["trigger1", "trigger2"]
+      "pattern": "keyword1 {query}",
+      "icon": "🔧",
+      "title_template": "Action Name: {query}",
+      "action_type": "command",
+      "action_value": "command-to-execute"
     }
   ]
 }
@@ -206,21 +207,22 @@ Plugins that execute system commands:
   "version": "1.0.0",
   "author": "Developer",
   "description": "System commands",
-  "keywords": ["sys", "system", "cmd"],
+  "enabled": true,
+  "triggers": ["sys", "system", "cmd"],
   "actions": [
     {
-      "id": "shutdown",
-      "name": "Shutdown Computer",
-      "description": "Shutdown the computer",
-      "command": "shutdown /s /t 0",
-      "keywords": ["shutdown", "off", "power"]
+      "pattern": "shutdown",
+      "icon": "🔌",
+      "title_template": "Shutdown Computer",
+      "action_type": "command",
+      "action_value": "shutdown /s /t 0"
     },
     {
-      "id": "restart",
-      "name": "Restart Computer",
-      "description": "Restart the computer",
-      "command": "shutdown /r /t 0",
-      "keywords": ["restart", "reboot", "reset"]
+      "pattern": "restart",
+      "icon": "🔄",
+      "title_template": "Restart Computer",
+      "action_type": "command",
+      "action_value": "shutdown /r /t 0"
     }
   ]
 }
@@ -237,21 +239,22 @@ Plugins that search on websites:
   "version": "1.0.0",
   "author": "Developer",
   "description": "Web search",
-  "keywords": ["web", "search", "google"],
+  "enabled": true,
+  "triggers": ["web", "search", "google"],
   "actions": [
     {
-      "id": "google-search",
-      "name": "Google Search",
-      "description": "Search on Google",
-      "command": "https://www.google.com/search?q={query}",
-      "keywords": ["google", "g", "search"]
+      "pattern": "google {query}",
+      "icon": "🔍",
+      "title_template": "Search Google: {query}",
+      "action_type": "url",
+      "action_value": "https://www.google.com/search?q={query}"
     },
     {
-      "id": "youtube-search",
-      "name": "YouTube Search",
-      "description": "Search on YouTube",
-      "command": "https://www.youtube.com/results?search_query={query}",
-      "keywords": ["youtube", "yt", "video"]
+      "pattern": "youtube {query}",
+      "icon": "📺",
+      "title_template": "Search YouTube: {query}",
+      "action_type": "url",
+      "action_value": "https://www.youtube.com/results?search_query={query}"
     }
   ]
 }
@@ -268,21 +271,22 @@ Plugins that launch specific applications:
   "version": "1.0.0",
   "author": "Developer",
   "description": "Development tools",
-  "keywords": ["dev", "code", "programming"],
+  "enabled": true,
+  "triggers": ["dev", "code", "programming"],
   "actions": [
     {
-      "id": "vscode",
-      "name": "Visual Studio Code",
-      "description": "Open VS Code",
-      "command": "code",
-      "keywords": ["vscode", "code", "editor"]
+      "pattern": "vscode",
+      "icon": "💻",
+      "title_template": "Open Visual Studio Code",
+      "action_type": "command",
+      "action_value": "code"
     },
     {
-      "id": "notepad",
-      "name": "Notepad++",
-      "description": "Open Notepad++",
-      "command": "notepad++",
-      "keywords": ["notepad", "npp", "text"]
+      "pattern": "notepad",
+      "icon": "📝",
+      "title_template": "Open Notepad++",
+      "action_type": "command",
+      "action_value": "notepad++"
     }
   ]
 }
@@ -587,14 +591,15 @@ my-plugin/
   "version": "1.0.0",
   "author": "Your Name",
   "description": "Plugin açıklaması",
-  "keywords": ["keyword1", "keyword2", "keyword3"],
+  "enabled": true,
+  "triggers": ["keyword1", "keyword2", "keyword3"],
   "actions": [
     {
-      "id": "action1",
-      "name": "Action Name",
-      "description": "Action açıklaması",
-      "command": "command-to-execute",
-      "keywords": ["trigger1", "trigger2"]
+      "pattern": "keyword1 {query}",
+      "icon": "🔧",
+      "title_template": "Action Name: {query}",
+      "action_type": "command",
+      "action_value": "command-to-execute"
     }
   ]
 }
@@ -613,21 +618,22 @@ Sistem komutlarını çalıştıran pluginler:
   "version": "1.0.0",
   "author": "Developer",
   "description": "Sistem komutları",
-  "keywords": ["sys", "system", "cmd"],
+  "enabled": true,
+  "triggers": ["sys", "system", "cmd"],
   "actions": [
     {
-      "id": "shutdown",
-      "name": "Shutdown Computer",
-      "description": "Bilgisayarı kapat",
-      "command": "shutdown /s /t 0",
-      "keywords": ["shutdown", "kapat", "off"]
+      "pattern": "shutdown",
+      "icon": "🔌",
+      "title_template": "Bilgisayarı Kapat",
+      "action_type": "command",
+      "action_value": "shutdown /s /t 0"
     },
     {
-      "id": "restart",
-      "name": "Restart Computer",
-      "description": "Bilgisayarı yeniden başlat",
-      "command": "shutdown /r /t 0",
-      "keywords": ["restart", "yeniden", "reboot"]
+      "pattern": "restart",
+      "icon": "🔄",
+      "title_template": "Bilgisayarı Yeniden Başlat",
+      "action_type": "command",
+      "action_value": "shutdown /r /t 0"
     }
   ]
 }
@@ -644,21 +650,22 @@ Web sitelerinde arama yapan pluginler:
   "version": "1.0.0",
   "author": "Developer",
   "description": "Web arama",
-  "keywords": ["web", "search", "google"],
+  "enabled": true,
+  "triggers": ["web", "search", "google"],
   "actions": [
     {
-      "id": "google-search",
-      "name": "Google Search",
-      "description": "Google'da ara",
-      "command": "https://www.google.com/search?q={query}",
-      "keywords": ["google", "g", "search"]
+      "pattern": "google {query}",
+      "icon": "🔍",
+      "title_template": "Google'da Ara: {query}",
+      "action_type": "url",
+      "action_value": "https://www.google.com/search?q={query}"
     },
     {
-      "id": "youtube-search",
-      "name": "YouTube Search",
-      "description": "YouTube'da ara",
-      "command": "https://www.youtube.com/results?search_query={query}",
-      "keywords": ["youtube", "yt", "video"]
+      "pattern": "youtube {query}",
+      "icon": "📺",
+      "title_template": "YouTube'da Ara: {query}",
+      "action_type": "url",
+      "action_value": "https://www.youtube.com/results?search_query={query}"
     }
   ]
 }
@@ -675,21 +682,22 @@ Belirli uygulamaları başlatan pluginler:
   "version": "1.0.0",
   "author": "Developer",
   "description": "Geliştirme araçları",
-  "keywords": ["dev", "code", "programming"],
+  "enabled": true,
+  "triggers": ["dev", "code", "programming"],
   "actions": [
     {
-      "id": "vscode",
-      "name": "Visual Studio Code",
-      "description": "VS Code'u aç",
-      "command": "code",
-      "keywords": ["vscode", "code", "editor"]
+      "pattern": "vscode",
+      "icon": "💻",
+      "title_template": "Visual Studio Code Aç",
+      "action_type": "command",
+      "action_value": "code"
     },
     {
-      "id": "notepad",
-      "name": "Notepad++",
-      "description": "Notepad++ aç",
-      "command": "notepad++",
-      "keywords": ["notepad", "npp", "text"]
+      "pattern": "notepad",
+      "icon": "📝",
+      "title_template": "Notepad++ Aç",
+      "action_type": "command",
+      "action_value": "notepad++"
     }
   ]
 }
