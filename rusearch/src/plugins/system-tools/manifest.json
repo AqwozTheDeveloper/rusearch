@@ -1,0 +1,46 @@
+{
+  "id": "system-tools",
+  "name": "System Tools",
+  "version": "1.0.0",
+  "description": "Quick access to system tools and utilities",
+  "author": "Rusearch Team",
+  "enabled": true,
+  "triggers": ["sys", "system"],
+  "actions": [
+    {
+      "pattern": "sys taskmgr",
+      "icon": "⚙️",
+      "title_template": "Open Task Manager",
+      "action_type": "command",
+      "action_value": "taskmgr.exe"
+    },
+    {
+      "pattern": "sys control",
+      "icon": "⚙️",
+      "title_template": "Open Control Panel",
+      "action_type": "command",
+      "action_value": "control.exe"
+    },
+    {
+      "pattern": "sys cmd",
+      "icon": "💻",
+      "title_template": "Open Command Prompt",
+      "action_type": "command",
+      "action_value": "cmd.exe"
+    },
+    {
+      "pattern": "sys powershell",
+      "icon": "💻",
+      "title_template": "Open PowerShell",
+      "action_type": "command",
+      "action_value": "powershell.exe"
+    },
+    {
+      "pattern": "sys explorer",
+      "icon": "📁",
+      "title_template": "Open File Explorer",
+      "action_type": "command",
+      "action_value": "explorer.exe"
+    }
+  ]
+}

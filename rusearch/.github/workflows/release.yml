@@ -1,0 +1,53 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Install Rust
+        uses: actions-rs/toolchain@v1
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+
+      - name: Build Release
+        run: cargo build --release
+
+      - name: Create Portable Package
+        run: powershell -ExecutionPolicy Bypass -File create_portable.ps1
+
+      - name: Upload Portable Package
+        uses: actions/upload-artifact@v3
+        with:
+          name: rusearch-portable
+          path: rusearch-portable-v*.zip
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            rusearch-portable-v*.zip
+        body: |
+          # Rusearch ${{ github.ref_name }} 🚀
+
+          ## Portable Version (Recommended)
+          - **rusearch-portable-v*.zip** - No installation required!
+          - Extract zip and run `rusearch.exe`
+          - All plugins and themes included
+
+          ## Features:
+          - 🔍 Fast application search
+          - 🎨 5 themes
+          - 🔌 4 plugins
+          - ⌨️ Global hotkey support
+          - ⚙️ Fully customizable settings
+          draft: false
+          prerelease: false

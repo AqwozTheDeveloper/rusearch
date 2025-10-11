@@ -1,0 +1,26 @@
+{
+    "id": "youtube-search",
+    "name": "Youtube Search",
+    "version": "1.0.0",
+    "description": "Quick youtube search",
+    "author": "Rusearch Team",
+    "enabled": true,
+    "triggers": ["youtube", "yt"],
+    "actions": [
+      {
+        "pattern": "youtube {query}",
+        "icon": "🎥",
+        "title_template": "Youtube Search: {query}",
+        "action_type": "url",
+        "action_value": "https://www.youtube.com/results?search_query={query}"
+      },
+      {
+        "pattern": "yt",
+        "icon": "🎥",
+        "title_template": "Open Youtube",
+        "action_type": "command",
+        "action_value": "youtube.exe"
+      }
+    ]
+  }
+  

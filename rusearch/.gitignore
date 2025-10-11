@@ -1,0 +1,70 @@
+# Rust
+target/
+Cargo.lock
+
+# Build artifacts
+*.exe
+*.zip
+*.msi
+*.pdb
+*.dll
+*.so
+*.dylib
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# NSIS
+*.nsi.bak
+
+# Portable packages
+rusearch-portable/
+test-portable/
+
+# Installer outputs
+rusearch-installer-*.exe
+rusearch-portable-*.zip
+
+# GTK
+*.glade
+
+# Windows
+*.lnk
+*.url
+
+# Backup files
+*~
+*.orig
+*.rej
+
+# Debug files
+*.dSYM/
+*.su
+*.idb
+*.pdb
+
+# Coverage reports
+*.gcov
+*.gcno
+*.gcda
+
+# Profiling data
+*.prof
+*.cache

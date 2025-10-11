@@ -1,0 +1,32 @@
+{
+  "id": "web-search",
+  "name": "Web Search",
+  "version": "1.0.0",
+  "description": "Search the web with various providers",
+  "author": "Rusearch Team",
+  "enabled": true,
+  "triggers": ["google", "search", "g"],
+  "actions": [
+    {
+      "pattern": "google {query}",
+      "icon": "🔍",
+      "title_template": "Search Google: {query}",
+      "action_type": "url",
+      "action_value": "https://www.google.com/search?q={query}"
+    },
+    {
+      "pattern": "search {query}",
+      "icon": "🔍",
+      "title_template": "Search Web: {query}",
+      "action_type": "url",
+      "action_value": "https://www.google.com/search?q={query}"
+    },
+    {
+      "pattern": "g {query}",
+      "icon": "🔍",
+      "title_template": "Google: {query}",
+      "action_type": "url",
+      "action_value": "https://www.google.com/search?q={query}"
+    }
+  ]
+}

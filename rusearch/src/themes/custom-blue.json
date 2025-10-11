@@ -1,0 +1,7 @@
+{
+  "id": "custom-blue",
+  "name": "Custom Blue Theme",
+  "version": "1.0.0",
+  "author": "Rusearch Team",
+  "css": "window {\n  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);\n  border-radius: 20px;\n}\nbox {\n  background-color: rgba(30, 60, 114, 0.95);\n  border-radius: 15px;\n  padding: 8px;\n}\nentry {\n  color: #ffffff;\n  background: #2a5298;\n  border: 2px solid #4a90e2;\n  border-radius: 12px;\n  padding: 14px 18px;\n  font-size: 18px;\n  font-weight: 500;\n  min-height: 50px;\n}\nentry:focus {\n  border: 2px solid #7bb3f0;\n  background: #3d6db3;\n}\nbutton {\n  background: #4a90e2;\n  color: white;\n  border: none;\n  border-radius: 8px;\n  padding: 8px 16px;\n  font-weight: 500;\n}\nbutton:hover {\n  background: #7bb3f0;\n}\nrow {\n  background: #2a5298;\n  border-radius: 8px;\n  padding: 12px;\n  margin: 4px 8px;\n  border: 1px solid #4a90e2;\n}\nrow:hover {\n  background: #3d6db3;\n  border: 1px solid #7bb3f0;\n}\nrow:selected {\n  background: linear-gradient(135deg, #4a90e2 0%, #7bb3f0 100%);\n}\nrow:selected label {\n  color: white;\n}\nlabel {\n  color: #ffffff;\n}"
+}

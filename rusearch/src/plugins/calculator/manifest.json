@@ -1,0 +1,25 @@
+{
+  "id": "calculator",
+  "name": "Calculator",
+  "version": "1.0.0",
+  "description": "Quick calculator operations",
+  "author": "Rusearch Team",
+  "enabled": true,
+  "triggers": ["calc", "calculate"],
+  "actions": [
+    {
+      "pattern": "calc {query}",
+      "icon": "🔢",
+      "title_template": "Calculate: {query}",
+      "action_type": "calculate",
+      "action_value": "{query}"
+    },
+    {
+      "pattern": "calc",
+      "icon": "🔢",
+      "title_template": "Open Calculator",
+      "action_type": "command",
+      "action_value": "calc.exe"
+    }
+  ]
+}

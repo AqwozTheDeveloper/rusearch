@@ -1,0 +1,7 @@
+{
+  "id": "custom-green",
+  "name": "Custom Green Theme",
+  "version": "1.0.0",
+  "author": "Rusearch Team",
+  "css": "window {\n  background: linear-gradient(135deg, #2d5016 0%, #4a7c59 100%);\n  border-radius: 20px;\n}\nbox {\n  background-color: rgba(45, 80, 22, 0.95);\n  border-radius: 15px;\n  padding: 8px;\n}\nentry {\n  color: #ffffff;\n  background: #4a7c59;\n  border: 2px solid #6b9b7a;\n  border-radius: 12px;\n  padding: 14px 18px;\n  font-size: 18px;\n  font-weight: 500;\n  min-height: 50px;\n}\nentry:focus {\n  border: 2px solid #8bb89b;\n  background: #5a8c69;\n}\nbutton {\n  background: #6b9b7a;\n  color: white;\n  border: none;\n  border-radius: 8px;\n  padding: 8px 16px;\n  font-weight: 500;\n}\nbutton:hover {\n  background: #8bb89b;\n}\nrow {\n  background: #4a7c59;\n  border-radius: 8px;\n  padding: 12px;\n  margin: 4px 8px;\n  border: 1px solid #6b9b7a;\n}\nrow:hover {\n  background: #5a8c69;\n  border: 1px solid #8bb89b;\n}\nrow:selected {\n  background: linear-gradient(135deg, #6b9b7a 0%, #8bb89b 100%);\n}\nrow:selected label {\n  color: white;\n}\nlabel {\n  color: #ffffff;\n}"
+}
