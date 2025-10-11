@@ -366,10 +366,15 @@ fn main() {
 
                 if results.is_empty() {
                     // Web search
+                    println!(
+                        "[DEBUG] No results found, searching Google for: {}",
+                        search_text
+                    );
                     let search_url = format!(
                         "https://www.google.com/search?q={}",
                         urlencoding::encode(&search_text)
                     );
+                    println!("[DEBUG] Opening URL: {}", search_url);
                     let _ = open_browser(&search_url);
                     if let Some(_win) = window_weak.upgrade() {
                         entry_clear.set_text("");
