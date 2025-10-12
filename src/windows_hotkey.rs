@@ -42,15 +42,24 @@ impl WindowsHotkeyManager {
                     *vk as UINT,
                 ) != 0
                 {
-                    eprintln!("[SUCCESS] Native Windows hotkey registered: {}", name);
+                    // Only log if debug mode is enabled
+                    if std::env::var("RUST_LOG").is_ok() {
+                        eprintln!("[SUCCESS] Native Windows hotkey registered: {}", name);
+                    }
                     registered = true;
                 } else {
-                    eprintln!("[FAILED] Could not register: {}", name);
+                    // Only log if debug mode is enabled
+                    if std::env::var("RUST_LOG").is_ok() {
+                        eprintln!("[FAILED] Could not register: {}", name);
+                    }
                 }
             }
 
             if !registered {
-                eprintln!("[ERROR] No hotkeys could be registered!");
+                // Only log if debug mode is enabled
+                if std::env::var("RUST_LOG").is_ok() {
+                    eprintln!("[ERROR] No hotkeys could be registered!");
+                }
                 return;
             }
 
@@ -63,7 +72,10 @@ impl WindowsHotkeyManager {
                 }
 
                 if msg.message == WM_HOTKEY {
-                    eprintln!("[HOTKEY] Native Windows hotkey pressed!");
+                    // Only log if debug mode is enabled
+                    if std::env::var("RUST_LOG").is_ok() {
+                        eprintln!("[HOTKEY] Native Windows hotkey pressed!");
+                    }
                     let _ = sender.send(());
                 }
 

@@ -7,9 +7,11 @@ use std::path::PathBuf;
 #[cfg(target_os = "windows")]
 use std::ptr::null_mut;
 #[cfg(target_os = "windows")]
+use winapi::shared::minwindef::HKEY;
+#[cfg(target_os = "windows")]
 use winapi::shared::winerror::{ERROR_FILE_NOT_FOUND, ERROR_SUCCESS};
 #[cfg(target_os = "windows")]
-use winapi::um::winnt::REG_SZ;
+use winapi::um::winnt::{KEY_READ, KEY_WRITE, REG_SZ};
 #[cfg(target_os = "windows")]
 use winapi::um::winreg::*;
 
@@ -212,19 +214,29 @@ impl Settings {
     fn enable_windows_startup(&self) {
         unsafe {
             let hkey = HKEY_CURRENT_USER;
-            let _subkey =
+            let subkey =
                 b"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\0".as_ptr() as *const i8;
             let value_name = b"rusearch\0".as_ptr() as *const i8;
+
+            // First open the registry key
+            let mut opened_key: HKEY = std::ptr::null_mut();
+            let open_result = RegOpenKeyExA(hkey, subkey, 0, KEY_WRITE, &mut opened_key);
+
+            if open_result != ERROR_SUCCESS as i32 {
+                eprintln!("[ERROR] Failed to open registry key: {}", open_result);
+                return;
+            }
 
             let exe_path = std::env::current_exe()
                 .unwrap_or_default()
                 .to_string_lossy()
                 .to_string();
 
-            let value_data = exe_path.as_bytes();
+            // Add quotes around path to handle spaces
+            let value_data = format!("\"{}\"", exe_path).as_bytes().to_vec();
 
             let result = RegSetValueExA(
-                hkey,
+                opened_key,
                 value_name,
                 0,
                 REG_SZ,
@@ -232,8 +244,12 @@ impl Settings {
                 value_data.len() as u32,
             );
 
+            // Close the opened key
+            RegCloseKey(opened_key);
+
             if result == ERROR_SUCCESS as i32 {
                 println!("[SUCCESS] Auto-startup enabled in Windows Registry");
+                println!("[INFO] Registry path: {}", exe_path);
             } else {
                 eprintln!("[ERROR] Failed to enable auto-startup: {}", result);
             }
@@ -244,11 +260,23 @@ impl Settings {
     fn disable_windows_startup(&self) {
         unsafe {
             let hkey = HKEY_CURRENT_USER;
-            let _subkey =
+            let subkey =
                 b"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\0".as_ptr() as *const i8;
             let value_name = b"rusearch\0".as_ptr() as *const i8;
 
-            let result = RegDeleteValueA(hkey, value_name);
+            // First open the registry key
+            let mut opened_key: HKEY = std::ptr::null_mut();
+            let open_result = RegOpenKeyExA(hkey, subkey, 0, KEY_WRITE, &mut opened_key);
+
+            if open_result != ERROR_SUCCESS as i32 {
+                eprintln!("[ERROR] Failed to open registry key: {}", open_result);
+                return;
+            }
+
+            let result = RegDeleteValueA(opened_key, value_name);
+
+            // Close the opened key
+            RegCloseKey(opened_key);
 
             if result == ERROR_SUCCESS as i32 {
                 println!("[SUCCESS] Auto-startup disabled in Windows Registry");
@@ -264,18 +292,32 @@ impl Settings {
     pub fn is_auto_startup_enabled(&self) -> bool {
         unsafe {
             let hkey = HKEY_CURRENT_USER;
+            let subkey =
+                b"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\0".as_ptr() as *const i8;
             let value_name = b"rusearch\0".as_ptr() as *const i8;
+
+            // First open the registry key
+            let mut opened_key: HKEY = std::ptr::null_mut();
+            let open_result = RegOpenKeyExA(hkey, subkey, 0, KEY_READ, &mut opened_key);
+
+            if open_result != ERROR_SUCCESS as i32 {
+                return false;
+            }
+
             let mut data_type: u32 = 0;
             let mut data_size: u32 = 0;
 
             let result = RegQueryValueExA(
-                hkey,
+                opened_key,
                 value_name,
                 null_mut(),
                 &mut data_type,
                 null_mut(),
                 &mut data_size,
             );
+
+            // Close the opened key
+            RegCloseKey(opened_key);
 
             result == ERROR_SUCCESS as i32
         }

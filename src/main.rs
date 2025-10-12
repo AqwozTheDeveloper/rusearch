@@ -34,7 +34,9 @@ use windows_hotkey::WindowsHotkeyManager;
 use std::io::Write;
 
 static HOTKEY_MANAGER: Lazy<WindowsHotkeyManager> = Lazy::new(|| {
-    println!("[INFO] Initializing Native Windows Hotkey Manager...");
+    if std::env::var("RUST_LOG").is_ok() {
+        println!("[INFO] Initializing Native Windows Hotkey Manager...");
+    }
     WindowsHotkeyManager::new()
 });
 
@@ -66,7 +68,9 @@ impl AppCache {
 
     fn refresh(&mut self) {
         if self.should_refresh() {
-            println!("[INFO] Refreshing app cache...");
+            if std::env::var("RUST_LOG").is_ok() {
+                println!("[INFO] Refreshing app cache...");
+            }
             self.apps = get_installed_apps();
             self.last_updated = SystemTime::now();
         }
@@ -81,10 +85,27 @@ impl AppCache {
 fn main() {
     // Load settings first to check debug terminal setting
     let settings = Settings::load();
+    let debug_mode = settings.debug_terminal;
+
+    // Set RUST_LOG environment variable if debug mode is enabled
+    if debug_mode {
+        std::env::set_var("RUST_LOG", "1");
+    }
+
+    // Initialize hotkey manager BEFORE any console operations
+    if debug_mode {
+        eprintln!("[INFO] Initializing Native Windows Hotkey Manager...");
+    }
+    let _ = &*HOTKEY_MANAGER;
+    std::thread::sleep(std::time::Duration::from_millis(100));
+    if debug_mode {
+        eprintln!("[INFO] Hotkey manager initialized");
+        std::io::stdout().flush().ok();
+    }
 
     // Force console output on Windows only if debug terminal is enabled
     #[cfg(target_os = "windows")]
-    if !settings.debug_terminal {
+    if !debug_mode {
         // Hide console window if debug terminal is disabled
         unsafe {
             use winapi::um::wincon::FreeConsole;
@@ -94,38 +115,39 @@ fn main() {
 
     // Force stdout flush on Windows
     #[cfg(target_os = "windows")]
-    {
+    if debug_mode {
         let _ = std::io::stdout().flush();
     }
 
-    // Initialize GTK first
+    // Initialize GTK
     if gtk::init().is_err() {
-        eprintln!("[ERROR] Failed to initialize GTK");
+        if debug_mode {
+            eprintln!("[ERROR] Failed to initialize GTK");
+        }
         return;
     }
 
-    eprintln!("===================================================");
-    eprintln!("rusearch - Fast Application Launcher");
-    eprintln!("===================================================");
-    eprintln!("[INFO] Starting rusearch...");
-
-    // Initialize hotkey manager BEFORE GTK app
-    eprintln!("[INFO] Initializing Native Windows Hotkey Manager...");
-    let _ = &*HOTKEY_MANAGER;
-    std::thread::sleep(std::time::Duration::from_millis(100));
-    eprintln!("[INFO] Hotkey manager initialized");
-    std::io::stdout().flush().ok();
+    if debug_mode {
+        eprintln!("===================================================");
+        eprintln!("rusearch - Fast Application Launcher");
+        eprintln!("===================================================");
+        eprintln!("[INFO] Starting rusearch...");
+    }
 
     let app = Application::new(Some("com.rusearch.main"), Default::default());
 
     app.connect_activate(move |app| {
-        eprintln!("[DEBUG] Application activated!");
-        std::io::stdout().flush().ok();
+        if debug_mode {
+            eprintln!("[DEBUG] Application activated!");
+            std::io::stdout().flush().ok();
+        }
 
         // Load settings
         let settings = Settings::load();
-        eprintln!("[DEBUG] Loaded settings - hotkey: {}", settings.hotkey);
-        std::io::stdout().flush().ok();
+        if debug_mode {
+            eprintln!("[DEBUG] Loaded settings - hotkey: {}", settings.hotkey);
+            std::io::stdout().flush().ok();
+        }
 
         let plugin_manager = Rc::new(RefCell::new(PluginManager::new(&settings.plugins_dir)));
 
@@ -146,11 +168,15 @@ fn main() {
 
         let settings_open_flag = settings_window_open.clone();
         window.connect_focus_out_event(move |_win, _event| {
-            println!("[FOCUS] Window lost focus!");
+            if debug_mode {
+                println!("[FOCUS] Window lost focus!");
+            }
 
             // Don't hide if settings window is open
             if *settings_open_flag.borrow() {
-                println!("[FOCUS] Settings window is open, keeping main window visible");
+                if debug_mode {
+                    println!("[FOCUS] Settings window is open, keeping main window visible");
+                }
                 return Propagation::Proceed;
             }
 
@@ -159,15 +185,23 @@ fn main() {
 
             // Don't hide if debug terminal is enabled (for debugging purposes)
             if current_settings.debug_terminal {
-                println!("[FOCUS] Debug terminal is enabled, keeping window visible for debugging");
+                if debug_mode {
+                    println!(
+                        "[FOCUS] Debug terminal is enabled, keeping window visible for debugging"
+                    );
+                }
                 return Propagation::Proceed;
             }
 
             if current_settings.hide_on_focus_lost {
-                println!("[FOCUS] Hiding window due to focus lost...");
+                if debug_mode {
+                    println!("[FOCUS] Hiding window due to focus lost...");
+                }
                 _win.hide();
             } else {
-                println!("[FOCUS] Hide on focus lost is disabled, keeping window visible");
+                if debug_mode {
+                    println!("[FOCUS] Hide on focus lost is disabled, keeping window visible");
+                }
             }
             Propagation::Proceed
         });
@@ -202,7 +236,9 @@ fn main() {
         settings_btn.connect_clicked(move |_| {
             // Set flag to indicate settings window is opening
             *settings_open_flag_btn.borrow_mut() = true;
-            println!("[SETTINGS] Opening settings window, flag set to true");
+            if debug_mode {
+                println!("[SETTINGS] Opening settings window, flag set to true");
+            }
 
             open_settings_window(
                 &settings_clone,
@@ -366,15 +402,19 @@ fn main() {
 
                 if results.is_empty() {
                     // Web search
-                    println!(
-                        "[DEBUG] No results found, searching Google for: {}",
-                        search_text
-                    );
+                    if debug_mode {
+                        println!(
+                            "[DEBUG] No results found, searching Google for: {}",
+                            search_text
+                        );
+                    }
                     let search_url = format!(
                         "https://www.google.com/search?q={}",
                         urlencoding::encode(&search_text)
                     );
-                    println!("[DEBUG] Opening URL: {}", search_url);
+                    if debug_mode {
+                        println!("[DEBUG] Opening URL: {}", search_url);
+                    }
                     let _ = open_browser(&search_url);
                     if let Some(_win) = window_weak.upgrade() {
                         entry_clear.set_text("");
@@ -442,7 +482,9 @@ fn main() {
         });
 
         // Native Windows hotkey setup
-        eprintln!("[INFO] Setting up hotkey polling...");
+        if debug_mode {
+            eprintln!("[INFO] Setting up hotkey polling...");
+        }
         std::io::stdout().flush().ok();
 
         let window_weak = window.downgrade();
@@ -452,19 +494,25 @@ fn main() {
         glib::timeout_add_local(Duration::from_millis(16), move || {
             // Check for hotkey events
             while let Ok(_) = HOTKEY_MANAGER.try_recv() {
-                eprintln!("[HOTKEY] *** HOTKEY EVENT DETECTED ***");
-                std::io::stdout().flush().ok();
+                if debug_mode {
+                    eprintln!("[HOTKEY] *** HOTKEY EVENT DETECTED ***");
+                    std::io::stdout().flush().ok();
+                }
 
                 if let Some(window) = window_weak.upgrade() {
                     let was_visible = window.is_visible();
 
                     if was_visible {
-                        eprintln!("[HOTKEY] Hiding window...");
-                        std::io::stdout().flush().ok();
+                        if debug_mode {
+                            eprintln!("[HOTKEY] Hiding window...");
+                            std::io::stdout().flush().ok();
+                        }
                         window.hide();
                     } else {
-                        eprintln!("[HOTKEY] Showing window...");
-                        std::io::stdout().flush().ok();
+                        if debug_mode {
+                            eprintln!("[HOTKEY] Showing window...");
+                            std::io::stdout().flush().ok();
+                        }
                         window.show_all();
                         window.present();
 
@@ -481,13 +529,17 @@ fn main() {
             glib::ControlFlow::Continue
         });
 
-        eprintln!("[INFO] Window initialized and ready!");
-        eprintln!("[INFO] Hotkey listener is active!");
-        eprintln!("[INFO] Try pressing: Ctrl+Alt+K, Alt+Q, Ctrl+Shift+P, or Alt+Space");
-        std::io::stdout().flush().ok();
+        if debug_mode {
+            eprintln!("[INFO] Window initialized and ready!");
+            eprintln!("[INFO] Hotkey listener is active!");
+            eprintln!("[INFO] Try pressing: Ctrl+Alt+K, Alt+Q, Ctrl+Shift+P, or Alt+Space");
+            std::io::stdout().flush().ok();
+        }
     });
 
-    eprintln!("[INFO] Running GTK application...");
+    if debug_mode {
+        eprintln!("[INFO] Running GTK application...");
+    }
     app.run();
 }
 
@@ -551,7 +603,9 @@ fn get_installed_apps() -> Vec<AppInfo> {
     }
 
     apps.sort_by(|a, b| a.name.to_lowercase().cmp(&b.name.to_lowercase()));
-    println!("[INFO] Found {} applications", apps.len());
+    if std::env::var("RUST_LOG").is_ok() {
+        println!("[INFO] Found {} applications", apps.len());
+    }
     apps
 }
 
@@ -587,7 +641,9 @@ fn parse_desktop_name(content: &str) -> Option<String> {
 }
 
 fn launch_app(path: &str) {
-    println!("[LAUNCH] Opening: {}", path);
+    if std::env::var("RUST_LOG").is_ok() {
+        println!("[LAUNCH] Opening: {}", path);
+    }
 
     #[cfg(target_os = "windows")]
     {
@@ -654,10 +710,14 @@ fn execute_action(action: &str) {
                 });
         }
 
-        println!("[INFO] Copied to clipboard: {}", text);
+        if std::env::var("RUST_LOG").is_ok() {
+            println!("[INFO] Copied to clipboard: {}", text);
+        }
     } else if action == "noop" {
         // Do nothing for error cases
-        println!("[INFO] No action taken");
+        if std::env::var("RUST_LOG").is_ok() {
+            println!("[INFO] No action taken");
+        }
     } else {
         launch_app(action);
     }
@@ -666,11 +726,15 @@ fn execute_action(action: &str) {
 fn open_browser(url: &str) -> Result<(), Box<dyn std::error::Error>> {
     #[cfg(target_os = "windows")]
     {
-        println!("[DEBUG] Attempting to open browser with URL: {}", url);
+        if std::env::var("RUST_LOG").is_ok() {
+            println!("[DEBUG] Attempting to open browser with URL: {}", url);
+        }
         let result = Command::new("cmd").args(&["/C", "start", "", url]).spawn();
-        match result {
-            Ok(_) => println!("[DEBUG] Browser command executed successfully"),
-            Err(e) => println!("[DEBUG] Browser command failed: {}", e),
+        if std::env::var("RUST_LOG").is_ok() {
+            match result {
+                Ok(_) => println!("[DEBUG] Browser command executed successfully"),
+                Err(e) => println!("[DEBUG] Browser command failed: {}", e),
+            }
         }
     }
 
